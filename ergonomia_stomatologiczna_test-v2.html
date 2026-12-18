@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ergonomia" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <title>Ergonomia — Тест (iPhone)</title>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #f9f9fb;
+      --glass: rgba(242, 242, 247, 0.84);
+      --glass-bar: rgba(255, 255, 255, 0.88);
+      --border: rgba(60, 60, 67, 0.14);
+      --border-strong: rgba(60, 60, 67, 0.24);
+      --text: #000000;
+      --text-secondary: #6c6c70;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --ok: #34c759;
+      --ok-bg: rgba(52, 199, 89, 0.14);
+      --ok-text: #1b6e32;
+      --err: #ff3b30;
+      --err-bg: rgba(255, 59, 48, 0.13);
+      --err-text: #a81c14;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.05);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --glass: rgba(20, 20, 22, 0.84);
+      --glass-bar: rgba(28, 28, 30, 0.88);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #ffffff;
+      --text-secondary: #98989f;
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --ok: #30d158;
+      --ok-bg: rgba(48, 209, 88, 0.18);
+      --ok-text: #7ef09c;
+      --err: #ff453a;
+      --err-bg: rgba(255, 69, 58, 0.18);
+      --err-text: #ff948e;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+
+    body.list-mode {
+      padding-bottom: calc(32px + var(--safe-bottom));
+    }
+
+    /* Warning shown ONLY if JS is disabled (e.g. iOS Files Quick Look) */
+    .js-warning {
+      margin: calc(16px + var(--safe-top)) 16px 16px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff3cd;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .js-warning h2 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .js-warning ol {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .js-warning li {
+      margin-bottom: 6px;
+    }
+
+    /* Sticky iOS Top Bar (Dynamic Island safe) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(10px + var(--safe-top));
+      padding-left: calc(16px + var(--safe-left));
+      padding-right: calc(16px + var(--safe-right));
+      padding-bottom: 10px;
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .score-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      border-color: transparent;
+      color: var(--ok-text);
+    }
+
+    .pill-err {
+      background: var(--err-bg);
+      border-color: transparent;
+      color: var(--err-text);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      opacity: 0.75;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      margin-top: 10px;
+      height: 5px;
+      width: 100%;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Horizontal question number strip (ideal for 393px iPhone 14 Pro) */
+    .dots-strip-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px calc(16px + var(--safe-right)) 4px calc(16px + var(--safe-left));
+    }
+
+    .dots-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 2px 6px;
+    }
+
+    .dots-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dot {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .dot:active {
+      transform: scale(0.92);
+    }
+
+    .dot.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .dot.ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .dot.err {
+      background: var(--err);
+      border-color: var(--err);
+      color: #ffffff;
+    }
+
+    .dot.active.ok,
+    .dot.active.err {
+      color: #ffffff;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 8px calc(16px + var(--safe-right)) 16px calc(16px + var(--safe-left));
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      animation: cardIn 0.18s ease-out;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .q-status-ok { color: var(--ok); font-weight: 700; }
+    .q-status-err { color: var(--err); font-weight: 700; }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    /* Options — large iOS HIG touch targets */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.38;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.985);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .opt-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-label {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .opt-mark {
+      flex-shrink: 0;
+      width: 24px;
+      text-align: center;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok-text);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .opt-btn.correct .opt-mark {
+      color: var(--ok);
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err-text);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--err);
+      border-color: var(--err);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong .opt-mark {
+      color: var(--err);
+    }
+
+    .opt-btn.dim {
+      opacity: 0.52;
+    }
+
+    /* Explanation box */
+    .exp-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .exp-box.show {
+      display: block;
+      animation: cardIn 0.18s ease-out;
+    }
+
+    .exp-box.ok {
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok);
+    }
+
+    .exp-box.err {
+      background: var(--err-bg);
+      border-left: 4px solid var(--err);
+    }
+
+    .exp-head {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .exp-box.ok .exp-head { color: var(--ok-text); }
+    .exp-box.err .exp-head { color: var(--err-text); }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    /* Summary Card */
+    .summary {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-top: 14px;
+      display: none;
+    }
+
+    .summary.show {
+      display: block;
+      animation: cardIn 0.22s ease-out;
+    }
+
+    .summary-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .summary-big {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 8px;
+    }
+
+    .summary-sub {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .summary-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Fixed Bottom Thumb Bar (Single mode, Home Indicator safe) */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--glass-bar);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      backdrop-filter: saturate(180%) blur(18px);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      padding-bottom: calc(10px + var(--safe-bottom));
+      padding-left: calc(16px + var(--safe-left));
+      padding-right: calc(16px + var(--safe-right));
+    }
+
+    .bottom-bar.hidden {
+      display: none;
+    }
+
+    .bottom-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--err-bg);
+      border-color: transparent;
+      color: var(--err-text);
+    }
+
+    /* iOS Bottom Sheet (Settings) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 10px 18px calc(22px + var(--safe-bottom));
+      transform: translateY(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+
+    .sheet-backdrop.open .sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .sheet-close {
+      border: none;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-group {
+      background: var(--surface-2);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .sheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 15px;
+      font-size: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-row:last-child {
+      border-bottom: none;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 650;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Native iOS Toggle Switch */
+    .ios-switch {
+      position: relative;
+      width: 51px;
+      height: 31px;
+      flex-shrink: 0;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      width: 27px;
+      height: 27px;
+      left: 2px;
+      top: 2px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease;
+    }
+
+    .ios-switch input:checked + .ios-slider {
+      background: var(--ok);
+    }
+
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(20px);
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Automatically removed by JS on load; visible only in iOS Quick Look where JS is blocked -->
+  <div id="jsWarning" class="js-warning">
+    <h2>⚠️ Предпросмотр iPhone (Quick Look) блокирует JavaScript</h2>
+    <p>Вы открыли файл в стандартном предпросмотре «Файлов» или Telegram — iOS отключает кнопки и скрипты в этом режиме.</p>
+    <ol>
+      <li><strong>Офлайн на iPhone:</strong> нажмите «Поделиться» и откройте файл в бесплатном приложении с поддержкой HTML+JS (например, <strong>Documents by Readdle</strong> или <strong>HTML Viewer Q</strong>).</li>
+      <li><strong>В Safari как приложение:</strong> загрузите этот файл на бесплатный <strong>tiiny.host</strong> или <strong>Netlify Drop</strong>, откройте ссылку в Safari → «Поделиться» → <strong>«На экран „Домой“»</strong>.</li>
+    </ol>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="app-title" id="headerTitle">Ergonomia • 1/20</div>
+        <div class="topbar-right">
+          <div class="score-pills" aria-label="Счёт">
+            <span class="pill pill-ok" id="pillOk">✓ 0</span>
+            <span class="pill pill-err" id="pillErr">✕ 0</span>
+          </div>
+          <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="Настройки">⚙️</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="dots-strip-wrap" id="dotsStripWrap">
+    <div class="dots-strip" id="dotsStrip" role="tablist" aria-label="Номера вопросов"></div>
+  </div>
+
+  <main class="main" id="mainArea">
+    <div id="quizRoot"></div>
+
+    <div class="swipe-hint" id="swipeHint">Свайп влево/вправо переключает вопросы</div>
+
+    <section class="summary" id="summaryCard">
+      <div class="summary-title">Тест завершён!</div>
+      <div class="summary-big" id="summaryScore">0 / 20</div>
+      <div class="summary-sub" id="summarySub"></div>
+      <div class="summary-btns">
+        <button class="btn btn-primary" id="summaryMistakesBtn" type="button" style="display:none;">Повторить только ошибки</button>
+        <button class="btn" id="summaryRestartBtn" type="button">↻ Пройти заново</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-bar" id="bottomBar" aria-label="Навигация по вопросам">
+    <div class="bottom-bar-inner">
+      <button class="btn" id="prevBtn" type="button">← Назад</button>
+      <button class="btn btn-primary" id="nextBtn" type="button">Далее →</button>
+    </div>
+  </nav>
+
+  <!-- iOS Bottom Sheet Settings -->
+  <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-label="Настройки теста">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Настройки</span>
+        <button class="sheet-close" id="closeSheetBtn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="sheet-group">
+        <div class="sheet-row">
+          <span>Режим показа</span>
+          <div class="segmented">
+            <button id="segSingle" class="active" type="button">По одному</button>
+            <button id="segList" type="button">Списком</button>
+          </div>
+        </div>
+
+        <label class="sheet-row">
+          <span>Перемешать вопросы</span>
+          <span class="ios-switch">
+            <input type="checkbox" id="chkShuffleQ" />
+            <span class="ios-slider"></span>
+          </span>
+        </label>
+
+        <label class="sheet-row">
+          <span>Перемешать ответы</span>
+          <span class="ios-switch">
+            <input type="checkbox" id="chkShuffleO" />
+            <span class="ios-slider"></span>
+          </span>
+        </label>
+
+        <label class="sheet-row">
+          <span>Тёмная тема</span>
+          <span class="ios-switch">
+            <input type="checkbox" id="chkDark" />
+            <span class="ios-slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn btn-primary" id="sheetMistakesBtn" type="button" style="display:none;">Повторить только ошибки</button>
+        <button class="btn btn-danger" id="sheetRestartBtn" type="button">↻ Сбросить и начать заново</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Remove Quick Look warning immediately if JS is active
+    (function () {
+      var warn = document.getElementById('jsWarning');
+      if (warn) warn.remove();
+    })();
+
+    const ORIGINAL_QUESTIONS = [
+  {
+    "id": 1,
+    "question": "Do której klasy ruchów, według zasad ergonomii, należy ruch palców i nadgarstka?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "correct": 1,
+    "explanation": "I класс — только пальцы; II — пальцы и запястье; III — + предплечье; IV — вся рука (плечо); V — + поворот/наклон туловища."
+  },
+  {
+    "id": 2,
+    "question": "W metodzie na sześć rąk druga asysta pracuje między godziną:",
+    "options": [
+      "2:00–4:00",
+      "9:00–10:00",
+      "12:00–12:30",
+      "9:00–12:00"
+    ],
+    "correct": 2,
+    "explanation": "9:00–12:00 — зона врача, 2:00–4:00 — зона первого ассистента; второй ассистент работает в статической зоне за головой пациента (12:00–12:30)."
+  },
+  {
+    "id": 3,
+    "question": "Którą z zasad pięciu zmian stosuje się, regulując położenie podgłówka do pracy w szczęce lub żuchwie?",
+    "options": [
+      "pierwszą",
+      "drugą",
+      "trzecią",
+      "czwartą"
+    ],
+    "correct": 1,
+    "explanation": "Вторая из пяти перемен отвечает за регулировку подголовника для работы с верхней или нижней челюстью."
+  },
+  {
+    "id": 4,
+    "question": "W jakiej pozycji należy ustawić fotel dla pacjentki będącej w zaawansowanej ciąży podczas leczenia próchnicy?",
+    "options": [
+      "leżącej",
+      "siedzącej",
+      "Trendelenburga",
+      "czterokończynowej"
+    ],
+    "correct": 1,
+    "explanation": "На поздних сроках положение лёжа на спине противопоказано из-за риска сдавления нижней полой вены."
+  },
+  {
+    "id": 5,
+    "question": "Przeciwwskazaniem do wykonania zabiegu w pozycji leżącej nie jest:",
+    "options": [
+      "przymiarka protez woskowych",
+      "leczenie periodontologiczne",
+      "niedrożność nosa",
+      "lękliwość"
+    ],
+    "correct": 1,
+    "explanation": "Пародонтологическое лечение стандартно проводится в положении лёжа; остальные варианты являются противопоказаниями."
+  },
+  {
+    "id": 6,
+    "question": "W której strefie pracy zespołu stomatologicznego pracuje lekarz?",
+    "options": [
+      "demarkacyjnej",
+      "statycznej",
+      "operacyjnej",
+      "transferowej"
+    ],
+    "correct": 2,
+    "explanation": "Врач работает в операционной зоне (strefa operacyjna, обычно 9:00–12:00 для правши)."
+  },
+  {
+    "id": 7,
+    "question": "W trakcie asystowania lekarzowi przy opracowywaniu ubytku próchnicowego asystentka trzyma dmuchawko-strzykawkę:",
+    "options": [
+      "chwytem pisarskim",
+      "trzema palcami",
+      "chwytem dłoniowym",
+      "dwoma palcami"
+    ],
+    "correct": 2,
+    "explanation": "Пустер удерживается ладонным хватом (chwyt dłoniowy), чтобы большим пальцем удобно нажимать кнопки воды и воздуха."
+  },
+  {
+    "id": 8,
+    "question": "W ergonomii pracy w stomatologii dąży się do wyeliminowania ruchów:",
+    "options": [
+      "palca wskazującego",
+      "nadgarstka",
+      "kciuka",
+      "ramienia"
+    ],
+    "correct": 3,
+    "explanation": "В эргономике стремятся исключить движения IV (плечо / вся рука) и V (туловище) классов."
+  },
+  {
+    "id": 9,
+    "question": "W którym sektorze jamy ustnej znajduje się ząb 46?",
+    "options": [
+      "IV",
+      "I",
+      "III",
+      "VI"
+    ],
+    "correct": 0,
+    "explanation": "По системе FDI первая цифра «4» означает IV квадрант (правый нижний)."
+  },
+  {
+    "id": 10,
+    "question": "Instrument podawany przez asystentkę stomatologiczną w metodzie przekazywania oburęcznego powinien być ustawiony końcem pracującym w kierunku:",
+    "options": [
+      "lekarza",
+      "asystentki",
+      "tułowia pacjenta",
+      "jamy ustnej pacjenta"
+    ],
+    "correct": 3,
+    "explanation": "Рабочая часть инструмента всегда направлена к полости рта пациента, чтобы врач мог сразу работать без перехватывания."
+  },
+  {
+    "id": 11,
+    "question": "Jeżeli założy się, że zespół stomatologiczny pracujący metodą duo znajduje się na tarczy zegara, wówczas lekarz dentysta, opracowując powierzchnię językową kła dolnego prawego w bezpośrednim polu widzenia, powinien zająć miejsce na godzinie:",
+    "options": [
+      "9:00",
+      "12:00",
+      "3:00",
+      "6:00"
+    ],
+    "correct": 1,
+    "explanation": "С позиции на 12:00 (за головой пациента) язычная поверхность нижних передних зубов и правого нижнего клыка (43) видна напрямую."
+  },
+  {
+    "id": 12,
+    "question": "W technice pracy na cztery ręce linia wzroku asystentki stomatologicznej powinna znajdować się na wysokości:",
+    "options": [
+      "od 20 do 30 cm poniżej linii ustawienia reflektora",
+      "od 15 do 20 cm powyżej linii pola zabiegowego",
+      "od 15 do 20 cm powyżej linii wzroku operatora",
+      "od 5 do 10 cm poniżej linii wzroku operatora"
+    ],
+    "correct": 2,
+    "explanation": "Ассистент сидит выше врача (линия взгляда на 15–20 см выше линии взгляда врача), чтобы видеть операционное поле поверх его рук."
+  },
+  {
+    "id": 13,
+    "question": "W którym sektorze jamy ustnej znajduje się ząb 34?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "correct": 2,
+    "explanation": "По системе FDI первая цифра «3» обозначает III квадрант (левый нижний)."
+  },
+  {
+    "id": 14,
+    "question": "W pracy na cztery ręce wszystkie instrumenty muszą być przekazywane w obrębie strefy:",
+    "options": [
+      "operacyjnej",
+      "statycznej",
+      "demarkacyjnej",
+      "pracy asysty"
+    ],
+    "correct": 2,
+    "explanation": "В польской экзаменационной терминологии strefa demarkacyjna — синоним strefy transferowej / wymiany (зона передачи, 4:00–7:00)."
+  },
+  {
+    "id": 15,
+    "question": "Przeciwwskazania do przeprowadzania zabiegu w pozycji leżącej pacjenta to:",
+    "options": [
+      "niedrożność górnych dróg oddechowych",
+      "choroby kręgosłupa",
+      "znaczna otyłość",
+      "wszystkie wymienione"
+    ],
+    "correct": 3,
+    "explanation": "Все перечисленные состояния являются противопоказаниями к горизонтальному положению пациента."
+  },
+  {
+    "id": 16,
+    "question": "W której podstrefie pracy asysty powinien znajdować się zlew, miejsce na użyte instrumenty, materiały protetyczne i źródło wody do ich przygotowania?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "w żadnej z wymienionych"
+    ],
+    "correct": 2,
+    "explanation": "Подзона III — вспомогательная/«грязная» зона ассистента (раковина, использованные инструменты, ортопедические материалы и вода)."
+  },
+  {
+    "id": 17,
+    "question": "Wskaż FAŁSZYWE zdanie dotyczące ergonomicznego przekazywania instrumentów:",
+    "options": [
+      "podawany instrument powinien być ustawiony końcem pracującym w kierunku asystentki, tak aby przejęty przez lekarza mógł być natychmiast użyty",
+      "asysta podczas przekazywania instrumentu powinna unikać dotykania operatora",
+      "instrument powinien być trzymany w odpowiedniej odległości, tzn. 5–10 cm od jamy ustnej pacjenta",
+      "instrument, który ma być podany, powinien być trzymany w opuszkach kciuka i palców wskazującego i środkowego"
+    ],
+    "correct": 0,
+    "explanation": "Утверждение a) ложное: рабочая часть инструмента должна быть направлена к полости рта пациента, а не к ассистенту."
+  },
+  {
+    "id": 18,
+    "question": "Wskaż prawidłowy opis metody przekazywania jednoręcznego instrumentów – metoda „podaj-przejmij”:",
+    "options": [
+      "polega na przekazywaniu instrumentów lewą ręką do prawej ręki operatora, prawa ręka asysty służy do przejmowania innego instrumentu z prawej ręki lekarza",
+      "lewa ręka asysty jednocześnie podaje i odbiera od lekarza instrument, prawa ręka asystentki w tym przypadku używana jest do wykonywania innych czynności klinicznych, tj. posługiwanie się końcówkami ssaka",
+      "prawa ręka asysty jednocześnie podaje i odbiera od lekarza instrument, lewa ręka asystentki w tym przypadku używana jest do wykonywania innych czynności klinicznych, tj. posługiwanie się końcówkami ssaka",
+      "polega na przekazywaniu instrumentów prawą ręką do prawej ręki operatora, lewa ręka asysty służy do przejmowania innego instrumentu z prawej ręki lekarza"
+    ],
+    "correct": 1,
+    "explanation": "При одноручной передаче у врача-правши левая рука ассистента и подаёт, и забирает инструмент, а правая держит пылесос (ssak)."
+  },
+  {
+    "id": 19,
+    "question": "Którego z wymienionych zabiegów nie musimy wykonać w pozycji siedzącej pacjenta?",
+    "options": [
+      "ustalanie wysokości zwarcia",
+      "badanie i korekta zgryzu",
+      "przymiarki protez",
+      "opracowanie i wypełnienie ubytku klasy II w zębie 46"
+    ],
+    "correct": 3,
+    "explanation": "Определение высоты прикуса, коррекция окклюзии и примерки протезов требуют сидячего положения; препарирование и пломбирование проводятся лёжа."
+  },
+  {
+    "id": 20,
+    "question": "O ile stopni (maksymalnie) można odchylić głowę pacjenta w prawo lub lewo w stosunku do ułożenia pierwotnego – pacjent leży prosto i patrzy w sufit, korzystając z trzeciej zasady pięciu zmian?",
+    "options": [
+      "30",
+      "45",
+      "90",
+      "nie możemy odchylać głowy pacjenta, ponieważ naraziłoby go to na ból karku po wizycie"
+    ],
+    "correct": 1,
+    "explanation": "Максимальный эргономичный поворот головы пациента вправо или влево от исходного положения — 45° (общий диапазон — 90°)."
+  }
+];
+    const LETTERS = ['a', 'b', 'c', 'd'];
+    const STORAGE_KEY = 'ergonomia_quiz_ios_v2';
+
+    const state = {
+      mode: 'single',
+      shuffleQ: false,
+      shuffleO: false,
+      questions: [],
+      answers: {},
+      currentIndex: 0,
+      isMistakesOnly: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      headerTitle: $('headerTitle'),
+      pillOk: $('pillOk'),
+      pillErr: $('pillErr'),
+      progressBar: $('progressBar'),
+      dotsStripWrap: $('dotsStripWrap'),
+      dotsStrip: $('dotsStrip'),
+      quizRoot: $('quizRoot'),
+      swipeHint: $('swipeHint'),
+      summaryCard: $('summaryCard'),
+      summaryScore: $('summaryScore'),
+      summarySub: $('summarySub'),
+      summaryMistakesBtn: $('summaryMistakesBtn'),
+      summaryRestartBtn: $('summaryRestartBtn'),
+      bottomBar: $('bottomBar'),
+      prevBtn: $('prevBtn'),
+      nextBtn: $('nextBtn'),
+      openSettingsBtn: $('openSettingsBtn'),
+      sheetBackdrop: $('sheetBackdrop'),
+      closeSheetBtn: $('closeSheetBtn'),
+      segSingle: $('segSingle'),
+      segList: $('segList'),
+      chkShuffleQ: $('chkShuffleQ'),
+      chkShuffleO: $('chkShuffleO'),
+      chkDark: $('chkDark'),
+      sheetMistakesBtn: $('sheetMistakesBtn'),
+      sheetRestartBtn: $('sheetRestartBtn')
+    };
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildDeck(sourceList) {
+      let deck = sourceList.map((q) => {
+        const opts = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correct
+        }));
+        const finalOpts = state.shuffleO ? shuffle(opts) : opts;
+        return {
+          id: q.id,
+          question: q.question,
+          explanation: q.explanation,
+          options: finalOpts,
+          correctIndex: finalOpts.findIndex((o) => o.isCorrect)
+        };
+      });
+      if (state.shuffleQ) deck = shuffle(deck);
+      return deck;
+    }
+
+    function saveState() {
+      safeStorageSet(STORAGE_KEY, JSON.stringify({
+        mode: state.mode,
+        shuffleQ: state.shuffleQ,
+        shuffleO: state.shuffleO,
+        questions: state.questions,
+        answers: state.answers,
+        currentIndex: state.currentIndex,
+        isMistakesOnly: state.isMistakesOnly
+      }));
+    }
+
+    function restoreState() {
+      const raw = safeStorageGet(STORAGE_KEY);
+      if (!raw) return false;
+      try {
+        const saved = JSON.parse(raw);
+        if (saved && Array.isArray(saved.questions) && saved.questions.length > 0) {
+          state.mode = saved.mode === 'list' ? 'list' : 'single';
+          state.shuffleQ = !!saved.shuffleQ;
+          state.shuffleO = !!saved.shuffleO;
+          state.questions = saved.questions;
+          state.answers = saved.answers || {};
+          state.currentIndex = Math.min(Math.max(0, saved.currentIndex || 0), saved.questions.length - 1);
+          state.isMistakesOnly = !!saved.isMistakesOnly;
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function startNewQuiz(sourceList, isMistakesOnly) {
+      state.questions = buildDeck(sourceList);
+      state.answers = {};
+      state.currentIndex = 0;
+      state.isMistakesOnly = !!isMistakesOnly;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getStats() {
+      const total = state.questions.length;
+      let answered = 0;
+      let ok = 0;
+      let err = 0;
+      const wrongIds = [];
+
+      state.questions.forEach((q, idx) => {
+        if (idx in state.answers) {
+          answered++;
+          if (state.answers[idx] === q.correctIndex) {
+            ok++;
+          } else {
+            err++;
+            wrongIds.push(q.id);
+          }
+        }
+      });
+
+      return { total, answered, ok, err, wrongIds };
+    }
+
+    function updateControlsUI() {
+      els.segSingle.classList.toggle('active', state.mode === 'single');
+      els.segList.classList.toggle('active', state.mode === 'list');
+      els.chkShuffleQ.checked = state.shuffleQ;
+      els.chkShuffleO.checked = state.shuffleO;
+      document.body.classList.toggle('list-mode', state.mode === 'list');
+      els.bottomBar.classList.toggle('hidden', state.mode !== 'single');
+      els.dotsStripWrap.style.display = state.mode === 'single' ? 'block' : 'none';
+      els.swipeHint.style.display = state.mode === 'single' ? 'block' : 'none';
+    }
+
+    function updateHeaderAndSummary() {
+      const { total, answered, ok, err } = getStats();
+      if (state.mode === 'single') {
+        const prefix = state.isMistakesOnly ? 'Ошибки' : 'Ergonomia';
+        els.headerTitle.textContent = `${prefix} • ${state.currentIndex + 1}/${total}`;
+      } else {
+        const prefix = state.isMistakesOnly ? 'Ошибки' : 'Ergonomia';
+        els.headerTitle.textContent = `${prefix} • ${answered}/${total}`;
+      }
+
+      els.pillOk.textContent = `✓ ${ok}`;
+      els.pillErr.textContent = `✕ ${err}`;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      els.progressBar.style.width = `${pct}%`;
+
+      els.sheetMistakesBtn.style.display = err > 0 ? 'inline-flex' : 'none';
+
+      // Bottom nav buttons
+      if (state.mode === 'single') {
+        els.prevBtn.disabled = state.currentIndex === 0;
+        const isLast = state.currentIndex === total - 1;
+        els.nextBtn.textContent = isLast ? 'К итогам ↓' : 'Далее →';
+        els.nextBtn.disabled = isLast && answered < total;
+      }
+
+      // Summary
+      if (answered === total && total > 0) {
+        const scorePct = Math.round((ok / total) * 100);
+        els.summaryScore.textContent = `${ok} / ${total} (${scorePct}%)`;
+
+        let msg = '';
+        if (scorePct === 100) msg = 'Идеально! Все ответы правильные.';
+        else if (scorePct >= 80) msg = 'Отличный результат! Уверенная сдача.';
+        else if (scorePct >= 50) msg = 'Зачёт (≥50%), но ошибки стоит повторить.';
+        else msg = 'Ниже 50%. Нажмите «Повторить только ошибки».';
+
+        els.summarySub.textContent = msg;
+        els.summaryMistakesBtn.style.display = err > 0 ? 'inline-flex' : 'none';
+        els.summaryCard.classList.add('show');
+      } else {
+        els.summaryCard.classList.remove('show');
+      }
+    }
+
+    function renderDots() {
+      if (state.mode !== 'single') return;
+      els.dotsStrip.innerHTML = '';
+      let activeEl = null;
+
+      state.questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dot';
+        btn.textContent = idx + 1;
+
+        if (idx === state.currentIndex) {
+          btn.classList.add('active');
+          activeEl = btn;
+        }
+        if (idx in state.answers) {
+          btn.classList.add(state.answers[idx] === q.correctIndex ? 'ok' : 'err');
+        }
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          saveState();
+          renderAll();
+        });
+        els.dotsStrip.appendChild(btn);
+      });
+
+      if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+        activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function buildQuestionCard(q, idx) {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const answered = idx in state.answers;
+      const selected = state.answers[idx];
+      const isOk = answered && selected === q.correctIndex;
+
+      const header = document.createElement('div');
+      header.className = 'q-header';
+      const badgeText = state.isMistakesOnly
+        ? `Вопрос ${idx + 1}/${state.questions.length} (№${q.id})`
+        : `Вопрос ${idx + 1} из ${state.questions.length}`;
+      const statusHtml = answered
+        ? (isOk ? '<span class="q-status-ok">✓ Верно</span>' : '<span class="q-status-err">✕ Ошибка</span>')
+        : '<span>Выберите вариант</span>';
+      header.innerHTML = `<span class="q-tag">${badgeText}</span>${statusHtml}`;
+      card.appendChild(header);
+
+      const qText = document.createElement('div');
+      qText.className = 'q-text';
+      qText.textContent = q.question;
+      card.appendChild(qText);
+
+      const optWrap = document.createElement('div');
+      optWrap.className = 'options';
+
+      q.options.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.disabled = answered;
+
+        let mark = '';
+        if (answered) {
+          if (oIdx === q.correctIndex) {
+            btn.classList.add('correct');
+            mark = '✓';
+          } else if (oIdx === selected) {
+            btn.classList.add('wrong');
+            mark = '✕';
+          } else {
+            btn.classList.add('dim');
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="opt-letter">${LETTERS[oIdx]}</span>
+          <span class="opt-label"></span>
+          <span class="opt-mark">${mark}</span>
+        `;
+        btn.querySelector('.opt-label').textContent = opt.text;
+        btn.addEventListener('click', () => selectOption(idx, oIdx));
+        optWrap.appendChild(btn);
+      });
+
+      card.appendChild(optWrap);
+
+      const exp = document.createElement('div');
+      exp.className = 'exp-box' + (answered ? (' show ' + (isOk ? 'ok' : 'err')) : '');
+      const expTitle = isOk
+        ? '✓ Правильно!'
+        : `✕ Неверно. Правильный ответ: ${LETTERS[q.correctIndex]})`;
+      exp.innerHTML = `<span class="exp-head">${expTitle}</span><span class="exp-text"></span>`;
+      exp.querySelector('.exp-text').textContent = q.explanation;
+      card.appendChild(exp);
+
+      return card;
+    }
+
+    function selectOption(qIdx, oIdx) {
+      if (qIdx in state.answers) return;
+      state.answers[qIdx] = oIdx;
+      saveState();
+      renderAll();
+    }
+
+    function renderQuestions() {
+      els.quizRoot.innerHTML = '';
+      if (state.mode === 'single') {
+        const q = state.questions[state.currentIndex];
+        if (q) els.quizRoot.appendChild(buildQuestionCard(q, state.currentIndex));
+      } else {
+        state.questions.forEach((q, idx) => {
+          els.quizRoot.appendChild(buildQuestionCard(q, idx));
+        });
+      }
+    }
+
+    function renderAll() {
+      updateControlsUI();
+      updateHeaderAndSummary();
+      renderDots();
+      renderQuestions();
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goNext() {
+      const total = state.questions.length;
+      if (state.currentIndex < total - 1) {
+        state.currentIndex++;
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        els.summaryCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function retryMistakes() {
+      const { wrongIds } = getStats();
+      const set = new Set(wrongIds);
+      const list = ORIGINAL_QUESTIONS.filter((q) => set.has(q.id));
+      if (list.length > 0) {
+        closeSheet();
+        startNewQuiz(list, true);
+      }
+    }
+
+    // Bottom sheet controls
+    function openSheet() {
+      els.sheetBackdrop.classList.add('open');
+      els.sheetBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSheet() {
+      els.sheetBackdrop.classList.remove('open');
+      els.sheetBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    els.openSettingsBtn.addEventListener('click', openSheet);
+    els.closeSheetBtn.addEventListener('click', closeSheet);
+    els.sheetBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.sheetBackdrop) closeSheet();
+    });
+
+    els.prevBtn.addEventListener('click', goPrev);
+    els.nextBtn.addEventListener('click', goNext);
+
+    els.segSingle.addEventListener('click', () => {
+      state.mode = 'single';
+      saveState();
+      renderAll();
+    });
+
+    els.segList.addEventListener('click', () => {
+      state.mode = 'list';
+      saveState();
+      renderAll();
+    });
+
+    els.chkShuffleQ.addEventListener('change', () => {
+      state.shuffleQ = els.chkShuffleQ.checked;
+      startNewQuiz(ORIGINAL_QUESTIONS, false);
+    });
+
+    els.chkShuffleO.addEventListener('change', () => {
+      state.shuffleO = els.chkShuffleO.checked;
+      startNewQuiz(ORIGINAL_QUESTIONS, false);
+    });
+
+    els.sheetRestartBtn.addEventListener('click', () => {
+      closeSheet();
+      startNewQuiz(ORIGINAL_QUESTIONS, false);
+    });
+
+    els.summaryRestartBtn.addEventListener('click', () => {
+      startNewQuiz(ORIGINAL_QUESTIONS, false);
+    });
+
+    els.sheetMistakesBtn.addEventListener('click', retryMistakes);
+    els.summaryMistakesBtn.addEventListener('click', retryMistakes);
+
+    // Swipe navigation on touch screens (single mode)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchActive = false;
+
+    els.quizRoot.addEventListener('touchstart', (e) => {
+      if (state.mode !== 'single' || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchActive = true;
+    }, { passive: true });
+
+    els.quizRoot.addEventListener('touchend', (e) => {
+      if (!touchActive || state.mode !== 'single' || e.changedTouches.length !== 1) return;
+      touchActive = false;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0 && state.currentIndex < state.questions.length - 1) {
+          goNext();
+        } else if (dx > 0 && state.currentIndex > 0) {
+          goPrev();
+        }
+      }
+    }, { passive: true });
+
+    // Theme synced with iPhone system setting
+    function applyTheme(dark) {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      els.chkDark.checked = dark;
+      const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (statusMeta) statusMeta.setAttribute('content', dark ? 'black-translucent' : 'default');
+    }
+
+    const savedTheme = safeStorageGet('ergonomia_theme_ios');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+    els.chkDark.addEventListener('change', () => {
+      const dark = els.chkDark.checked;
+      applyTheme(dark);
+      safeStorageSet('ergonomia_theme_ios', dark ? 'dark' : 'light');
+    });
+
+    // Init
+    if (!restoreState()) {
+      startNewQuiz(ORIGINAL_QUESTIONS, false);
+    } else {
+      renderAll();
+    }
+  </script>
+</body>
+</html>
